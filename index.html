@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOK CAFFÈ — Bir finjon qahva, minglab hikoyalar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-logo" aria-label="BOOK CAFFÈ">
+        <svg class="logo-svg" width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 42C10 42 20 38 32 43C44 38 54 42 54 42V50C54 50 44 46 32 51C20 46 10 50 10 50V42Z" stroke="#C58B55" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M32 43V51" stroke="#C58B55" stroke-width="2.2"/>
+          <path d="M20 20H44V29C44 35.6274 38.6274 41 32 41C25.3726 41 20 35.6274 20 29V20Z" stroke="#F7F0E5" stroke-width="2.4"/>
+          <path d="M44 23H48C50.7614 23 53 25.2386 53 28C53 30.7614 50.7614 33 48 33H43.5" stroke="#F7F0E5" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M27 14C27 11 29 10 29 7" stroke="#C58B55" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35 14C35 11 37 10 37 7" stroke="#C58B55" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-titles">
+          <span class="brand-name">BOOK CAFFÈ</span>
+          <span class="brand-sub" data-i18n="slogan_short">A cup of coffee, a world of stories</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#menu" data-i18n="nav_menu">MENYU</a>
+        <a href="#books" data-i18n="nav_books">Kitoblar</a>
+        <a href="#atmosphere" data-i18n="nav_atmosphere">Café muhiti</a>
+        <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#footer" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="icon-action" id="openSearchBtn" title="Qidiruv" aria-label="Search">🔍</button>
+        <button class="icon-action badge-btn" id="openFavBtn" title="Sevimlilar" aria-label="Favorites">
+          ♡ <span class="count-pill" id="favCountBadge">0</span>
+        </button>
+        <button class="icon-action badge-btn" id="openCartBtn" title="Savatcha" aria-label="Cart">
+          🛍️ <span class="count-pill" id="cartCountBadge">0</span>
+        </button>
+
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="uz">🇺🇿 UZ</button>
+          <button class="lang-btn" data-lang="ru">🇷🇺 RU</button>
+          <button class="lang-btn" data-lang="en">🇬🇧 EN</button>
+          <button class="lang-btn" data-lang="ar">🇸🇦 AR</button>
+        </div>
+
+        <button class="icon-action" id="themeToggleBtn" title="Kun/Tun rejimi" aria-label="Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Dropdown -->
+    <div class="nav-search-bar" id="navSearchBar">
+      <div class="container search-bar-inner">
+        <input type="text" id="globalSearchInput" data-i18n-placeholder="search_placeholder" placeholder="Qahva, kruassan, shirinlik yoki kitob nomini yozing..." />
+        <button type="button" class="btn-caramel" id="clearSearchBtn" data-i18n="btn_clear">Tozalash</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#hero" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#menu" data-i18n="nav_menu">MENYU</a>
+      <a href="#books" data-i18n="nav_books">Kitoblar</a>
+      <a href="#atmosphere" data-i18n="nav_atmosphere">Café muhiti</a>
+      <a href="#booking" data-i18n="hero_btn_table">Stol band qilish</a>
+      <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#footer" data-i18n="nav_contact">Aloqa</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="aesthetic-tag" data-i18n="slogan_full">“Bir finjon qahva, minglab hikoyalar.”</span>
+        <h1 data-i18n="hero_title">Qahva hidida kitoblar, kitoblar orasida yangi dunyolar.</h1>
+        <p data-i18n="hero_desc">Sevimli qahvangizni tanlang, yangi kitoblar bilan tanishing va o‘zingiz uchun unutilmas sokin lahzalarni kashf eting.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn-caramel btn-lg" data-i18n="hero_btn_menu">Menyuni ko‘rish</a>
+          <a href="#books" class="btn-olive btn-lg" data-i18n="hero_btn_books">Kitoblarni ko‘rish</a>
+          <a href="#booking" class="btn-outline-coffee btn-lg" data-i18n="hero_btn_table">Stol band qilish</a>
+        </div>
+        <div class="hero-ornaments">
+          <span>☕ Yangi qovurilgan arabika</span>
+          <span>📖 30+ saralangan asarlar</span>
+          <span>🕯️ Sokin o‘qish muhiti</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img
+            src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80"
+            alt="BOOK CAFFÈ Interyer — Kitob javonlari, qahva finjoni va iliq chiroqlar"
+            loading="eager"
+          />
+          <div class="hero-floating-card">
+            <strong>BOOK CAFFÈ</strong>
+            <span data-i18n="hero_badge_note">Ochiq kitob • Yog‘och stollar • Iliq chiroqlar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES CAROUSEL -->
+  <section class="cat-carousel-section" id="categories">
+    <div class="container">
+      <div class="cat-carousel-header">
+        <h2 data-i18n="cat_carousel_title">Kategoriyalar bo‘ylab sayohat</h2>
+        <div class="carousel-arrows">
+          <button type="button" class="round-arrow" id="catPrevBtn" aria-label="Previous">‹</button>
+          <button type="button" class="round-arrow" id="catNextBtn" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="cat-track" id="categoryCarouselTrack"></div>
+    </div>
+  </section>
+
+  <!-- UNIFIED MENU SECTION (HOT COFFEE, COLD DRINKS, TEA, CROISSANTS, CAKES & DESSERTS) -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="menu_kicker">QAHVA VA SHIRINLIKLAR UYG‘UNLIGI</span>
+        <h2 data-i18n="menu_title">UMUMIY MENYU</h2>
+        <p data-i18n="menu_subtitle">Har bir finjon va har bir pishiriq yangi sahifani ochish uchun mehr bilan tayyorlanadi.</p>
+      </div>
+
+      <!-- Menu Filter & Sort Bar -->
+      <div class="toolbar-card">
+        <div class="menu-subtabs" id="menuBlockTabs">
+          <button type="button" class="subtab active" data-block="all" data-i18n="cat_all">Barcha mahsulotlar</button>
+          <button type="button" class="subtab" data-block="hot_coffee" data-i18n="block_hot">Issiq qahvalar (15)</button>
+          <button type="button" class="subtab" data-block="cold_drinks" data-i18n="block_cold">Sovuq ichimliklar (10)</button>
+          <button type="button" class="subtab" data-block="tea" data-i18n="block_tea">Choylar (6)</button>
+          <button type="button" class="subtab" data-block="croissants" data-i18n="block_croissants">Kruassanlar (10)</button>
+          <button type="button" class="subtab" data-block="desserts" data-i18n="block_desserts">Tort va shirinliklar (10)</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input type="text" id="menuSearchInput" data-i18n-placeholder="menu_search_ph" placeholder="Menyudan qidirish..." />
+          <select id="menuSortSelect" aria-label="Sort menu">
+            <option value="default" data-i18n="sort_default">Saralash: Standart</option>
+            <option value="price_asc" data-i18n="sort_asc">Narx: Arzondan qimmatga</option>
+            <option value="price_desc" data-i18n="sort_desc">Narx: Qimmatdan arzonga</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Unified Menu Container with Grouped Sub-blocks -->
+      <div id="unifiedMenuContainer"></div>
+    </div>
+  </section>
+
+  <!-- BOOK SHOP & RENTAL SECTION -->
+  <section class="section section-tinted" id="books">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="books_kicker">BOOK CAFFÈ KUTUBXONASI</span>
+        <h2 data-i18n="books_title">Kitoblar bo‘limi — O‘qing, ijaraga oling yoki xarid qiling</h2>
+        <p data-i18n="books_subtitle">30 ta saralangan asar: qahva ustida 1 soat o‘qishdan tortib, 7 kunlik uyga olib ketish yoki shaxsiy kutubxonangiz uchun sotib olishgacha.</p>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="menu-subtabs" id="bookGenreTabs"></div>
+        <div class="toolbar-right">
+          <input type="text" id="bookSearchInput" data-i18n-placeholder="book_search_ph" placeholder="Kitob nomi yoki muallif..." />
+          <select id="bookSortSelect" aria-label="Sort books">
+            <option value="default" data-i18n="sort_default">Saralash: Standart</option>
+            <option value="buy_asc" data-i18n="sort_buy_asc">Sotib olish: Arzondan</option>
+            <option value="rent_asc" data-i18n="sort_rent_asc">Ijara: Arzondan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="books-grid" id="booksGrid"></div>
+    </div>
+  </section>
+
+  <!-- CAFÉ ATMOSPHERE (8 INTERIOR SCENES) -->
+  <section class="section" id="atmosphere">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="atm_kicker">ICHKI DIZAYN VA KAYFIYAT</span>
+        <h2 data-i18n="atm_title">Café muhiti</h2>
+        <p data-i18n="atm_subtitle">Yog‘och stollar, shiftgacha yetgan kitob javonlari va yumshoq iliq chiroqlar og‘ushidagi 8 xil maskan.</p>
+      </div>
+      <div class="atmosphere-grid" id="atmosphereGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY CAROUSEL -->
+  <section class="section section-tinted" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="gal_kicker">LAHZALAR GALEREYASI</span>
+        <h2 data-i18n="gal_title">Qahva, kruassanlar va kitobxonlik lahzalari</h2>
+      </div>
+
+      <div class="gallery-carousel" id="galleryCarousel">
+        <div class="gallery-track" id="galleryTrack"></div>
+        <button type="button" class="gal-nav prev" id="galPrevBtn" aria-label="Previous">‹</button>
+        <button type="button" class="gal-nav next" id="galNextBtn" aria-label="Next">›</button>
+        <div class="gal-dots" id="galDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE RESERVATION SECTION -->
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-info">
+          <span class="section-kicker" data-i18n="res_kicker">OLDINDAN JOY BAND QILISH</span>
+          <h2 data-i18n="res_title">Stol band qilish</h2>
+          <p data-i18n="res_desc">Deraza yonidagi yorug‘ burchakni, kitob javoni oldidagi kresloni yoki sokin ishlash stolini o‘zingizga qulay vaqtga band qiling.</p>
+          <ul class="booking-perks">
+            <li>🪟 Deraza yonidagi tabiiy yorug‘likka boy stollar</li>
+            <li>📚 Kitob javoni yonidagi yumshoq o‘qish kreslolari</li>
+            <li>🕯️ Ikki kishilik romantik va sokin stollar</li>
+            <li>💻 Elektr rozetkali tinch ishlash burchagi</li>
+          </ul>
+          <p class="demo-notice" data-i18n="res_backend_note">
+            * Eslatma: Hozirgi band qilish oynasi frontend demo rejimida ishlaydi. Real vaqt rejimida stollar bo‘shligini tekshirish uchun backend server integratsiyasi talab qilinadi.
+          </p>
+        </div>
+
+        <form class="booking-form-card" id="tableBookingForm">
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="resName" data-i18n="form_name">Ismingiz</label>
+              <input type="text" id="resName" required />
+            </div>
+            <div class="form-field">
+              <label for="resPhone" data-i18n="form_phone">Telefon raqamingiz</label>
+              <input type="tel" id="resPhone" placeholder="+998 __ ___ __ __" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field">
+              <label for="resDate" data-i18n="form_date">Sana</label>
+              <input type="date" id="resDate" required />
+            </div>
+            <div class="form-field">
+              <label for="resTime" data-i18n="form_time">Vaqt</label>
+              <input type="time" id="resTime" required />
+            </div>
+            <div class="form-field">
+              <label for="resGuests" data-i18n="form_guests">Mehmonlar soni</label>
+              <select id="resGuests">
+                <option value="1">1 kishi</option>
+                <option value="2" selected>2 kishi</option>
+                <option value="3">3 kishi</option>
+                <option value="4">4 kishi</option>
+                <option value="6">5–6 kishi (Guruh)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="resTableType" data-i18n="form_table_type">Stol turi</label>
+            <select id="resTableType">
+              <option value="Deraza yonidagi stol">Deraza yonidagi stol</option>
+              <option value="Kitob javoni yonidagi joy">Kitob javoni yonidagi joy</option>
+              <option value="Ikki kishilik stol">Ikki kishilik stol</option>
+              <option value="Guruh uchun katta stol">Guruh uchun katta stol</option>
+              <option value="Tinch ishlash burchagi">Tinch ishlash burchagi</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="resNote" data-i18n="form_note">Qo‘shimcha izoh</label>
+            <textarea id="resNote" rows="2" placeholder="Maxsus istaklar yoki o‘qimoqchi bo‘lgan kitobingiz..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-caramel btn-full" data-i18n="btn_book_table">Stolni band qilish</button>
+          <div id="tableBookingResult" class="confirmation-box" style="display:none;"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section class="section section-tinted" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="about_kicker">BIZNING HIKOYAMIZ</span>
+        <h2 data-i18n="about_title">Biz haqimizda</h2>
+      </div>
+
+      <div class="about-lead-card">
+        <blockquote data-i18n="about_quote">
+          “BOOK CAFFÈ — bu qahva va kitoblar uchrashadigan maskan. Bu yerda har bir finjon qahva yangi taassurot, har bir kitob esa yangi dunyo eshigini ochadi.”
+        </blockquote>
+      </div>
+
+      <div class="about-cards-grid">
+        <div class="about-card">
+          <h3 data-i18n="about_c1_t">Café tarixi</h3>
+          <p data-i18n="about_c1_d">Shovqinli shahar markazida kitobxonlar va sifatli qahva ixlosmandlari uchun sokin boshpana yaratish g‘oyasidan tug‘ilgan.</p>
+        </div>
+        <div class="about-card">
+          <h3 data-i18n="about_c2_t">Maqsadimiz</h3>
+          <p data-i18n="about_c2_d">Mutolaa madaniyatini kundalik qahva an’anasi bilan uyg‘unlashtirish va har bir mehmon uchun ilhomlantiruvchi muhit yaratish.</p>
+        </div>
+        <div class="about-card">
+          <h3 data-i18n="about_c3_t">Qadriyatlarimiz</h3>
+          <p data-i18n="about_c3_d">Tabiiy mahsulotlar, yangi qovurilgan qahva donalari, saralangan jahon va o‘zbek adabiyoti hamda samimiy mehmondo‘stlik.</p>
+        </div>
+        <div class="about-card">
+          <h3 data-i18n="about_c4_t">Nega bizni tanlashadi?</h3>
+          <p data-i18n="about_c4_d">Kitobni ham soatbay o‘qish, ham uyga ijaraga olish, ham sotib olish imkoniyati — barchasi bir finjon qahva hamrohligida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#hero" class="brand-logo footer-brand">
+          <span class="brand-name">BOOK CAFFÈ</span>
+        </a>
+        <p data-i18n="footer_desc">Qahva va kitoblar uchrashadigan maskan. Har bir finjon qahva — yangi hikoya boshlanishi.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_nav">Sahifalar</h4>
+        <ul>
+          <li><a href="#hero" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="#menu" data-i18n="nav_menu">MENYU</a></li>
+          <li><a href="#books" data-i18n="nav_books">Kitoblar</a></li>
+          <li><a href="#atmosphere" data-i18n="nav_atmosphere">Café muhiti</a></li>
+          <li><a href="#about" data-i18n="nav_about">Biz haqimizda</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_menu">Menyu bo‘limlari</h4>
+        <ul>
+          <li><a href="#menu" data-i18n="block_hot">Issiq qahvalar</a></li>
+          <li><a href="#menu" data-i18n="block_cold">Sovuq ichimliklar</a></li>
+          <li><a href="#menu" data-i18n="block_tea">Choylar</a></li>
+          <li><a href="#menu" data-i18n="block_croissants">Kruassanlar</a></li>
+          <li><a href="#menu" data-i18n="block_desserts">Tort va shirinliklar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_contact">Aloqa va ish vaqti</h4>
+        <ul class="contact-list">
+          <li><strong>Ish vaqti:</strong> Har kuni 08:00 — 23:00</li>
+          <li><strong>Manzil:</strong> [Manzilni kiriting — masalan: Toshkent sh., Kitobxonlar ko‘chasi]</li>
+          <li><strong>Telefon:</strong> [Telefon raqamini kiriting]</li>
+          <li><strong>Aloqa:</strong> hello@bookcaffe.uz</li>
+        </ul>
+        <small class="placeholder-hint">* Manzil va telefon maydonlari namuna sifatida berilgan, o‘zingiznikiga almashtirishingiz mumkin.</small>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 BOOK CAFFÈ. Barcha huquqlar himoyalangan.</span>
+      <span>“A cup of coffee, a world of stories.”</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: BOOK RENTAL MODAL -->
+  <div class="modal-overlay" id="rentModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="rent_modal_title">Kitobni ijaraga olish</h3>
+        <button type="button" class="close-modal" data-close="rentModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="rent-book-preview" id="rentBookPreview"></div>
+        <form id="rentForm">
+          <div class="form-field">
+            <label for="rentDurationSelect" data-i18n="rent_duration_label">Ijara muddatini tanlang</label>
+            <select id="rentDurationSelect">
+              <option value="1h">1 soat</option>
+              <option value="2h">2 soat</option>
+              <option value="3h">3 soat</option>
+              <option value="4h">4 soat</option>
+              <option value="1d">1 kun</option>
+              <option value="3d">3 kun</option>
+              <option value="7d">7 kun</option>
+            </select>
+          </div>
+          <div class="rent-price-banner">
+            <span data-i18n="rent_total_label">Hisoblangan ijara narxi:</span>
+            <strong id="rentCalculatedPrice">0 so‘m</strong>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="rentUserName" data-i18n="form_name">Ismingiz</label>
+              <input type="text" id="rentUserName" required />
+            </div>
+            <div class="form-field">
+              <label for="rentUserPhone" data-i18n="form_phone">Telefon raqami</label>
+              <input type="tel" id="rentUserPhone" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-olive btn-full" data-i18n="btn_confirm_rent">Ijarani tasdiqlash</button>
+        </form>
+        <div id="rentReceiptBox" class="confirmation-box" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ITEM DETAILS MODAL -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="detailModalTitle">Batafsil ma’lumot</h3>
+        <button type="button" class="close-modal" data-close="detailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CART & CHECKOUT MODAL -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 data-i18n="cart_title">Savatcha va buyurtma</h3>
+        <button type="button" class="close-modal" data-close="cartModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList" class="cart-items-list"></div>
+        <div class="cart-total-row">
+          <span data-i18n="cart_total">Umumiy summa:</span>
+          <strong id="cartTotalAmount">0 so‘m</strong>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <h4 data-i18n="checkout_heading">Buyurtmani rasmiylashtirish</h4>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="ordName" data-i18n="form_name">Ism</label>
+              <input type="text" id="ordName" required />
+            </div>
+            <div class="form-field">
+              <label for="ordPhone" data-i18n="form_phone">Telefon</label>
+              <input type="tel" id="ordPhone" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="ordType" data-i18n="ord_type_label">Buyurtma turi</label>
+              <select id="ordType">
+                <option value="delivery" data-i18n="ord_delivery">Yetkazib berish</option>
+                <option value="pickup" data-i18n="ord_pickup">Caféda olib ketish</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="ordPayment" data-i18n="ord_pay_label">To‘lov usuli (Demo)</label>
+              <select id="ordPayment">
+                <option value="cash">Naqd pul</option>
+                <option value="click">Click (Demo)</option>
+                <option value="payme">Payme (Demo)</option>
+                <option value="card">Karta (Demo)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field" id="ordAddressWrap">
+            <label for="ordAddress" data-i18n="ord_address_label">Manzil</label>
+            <input type="text" id="ordAddress" placeholder="Yetkazib berish manzilini kiriting..." />
+          </div>
+          <div class="form-field">
+            <label for="ordNote" data-i18n="form_note">Izoh</label>
+            <input type="text" id="ordNote" placeholder="Shakar miqdori, qadoqlash yoki eslatma..." />
+          </div>
+          <p class="demo-notice" data-i18n="pay_demo_note">
+            * To‘lov tizimlari (Click, Payme, Karta) hozircha demo rejimda ishlaydi. Real to‘lovlar uchun server/merchant integratsiyasi ulanadi.
+          </p>
+          <button type="submit" class="btn-caramel btn-full" data-i18n="btn_place_order">Buyurtmani tasdiqlash</button>
+        </form>
+        <div id="orderSuccessBox" class="confirmation-box" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: FAVORITES MODAL -->
+  <div class="modal-overlay" id="favModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="fav_title">Sevimlilar ro‘yxati</h3>
+        <button type="button" class="close-modal" data-close="favModal">&times;</button>
+      </div>
+      <div class="modal-body" id="favModalBody"></div>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP & TOAST -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">↑</button>
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="./index.js"></script>
+</body>
+</html>
